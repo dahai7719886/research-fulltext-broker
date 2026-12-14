@@ -1,6 +1,6 @@
 {
   "name": "research-fulltext-broker",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Deep-search papers, patents and technical reports, acquire lawful full text, and export structured full-text and no-full-text inventories.",
   "skills": "./skills/"
 }
