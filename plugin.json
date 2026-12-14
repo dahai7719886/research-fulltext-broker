@@ -1,0 +1,14 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "research-fulltext-broker",
+  "version": "0.1.0",
+  "description": "Deep-search papers, patents and technical reports, acquire lawful full text, and export structured full-text and no-full-text inventories.",
+  "extensions": {
+    "com.openai": {
+      "display_name": "Research Fulltext Broker",
+      "short_description": "Deep-search papers, patents and reports; download lawful full text and export split inventories.",
+      "category": "Research"
+    }
+  },
+  "skills": "./skills/"
+}
