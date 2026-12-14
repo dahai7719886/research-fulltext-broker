@@ -49,9 +49,12 @@ $entry = [pscustomobject]@{
 
 $others = @($catalog.plugins | Where-Object { $_.name -ne $pluginName })
 $catalog.plugins = @($others + $entry)
-$catalog |
-    ConvertTo-Json -Depth 10 |
-    Set-Content -LiteralPath $marketplaceFile -Encoding UTF8
+$catalogJson = $catalog | ConvertTo-Json -Depth 10
+[System.IO.File]::WriteAllText(
+    $marketplaceFile,
+    $catalogJson,
+    (New-Object System.Text.UTF8Encoding($false))
+)
 
 Write-Host 'Plugin files installed.' -ForegroundColor Green
 Write-Host "Marketplace: $marketplaceFile"
