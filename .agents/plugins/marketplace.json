@@ -7,6 +7,7 @@
     {
       "name": "research-fulltext-broker",
       "version": "0.1.1",
+      "license": "MIT",
       "source": {
         "source": "local",
         "path": "./"

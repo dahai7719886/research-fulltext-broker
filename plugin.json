@@ -3,6 +3,7 @@
   "name": "research-fulltext-broker",
   "version": "0.1.1",
   "description": "Deep-search papers, patents and technical reports, acquire lawful full text, and export structured full-text and no-full-text inventories.",
+  "license": "MIT",
   "extensions": {
     "com.openai": {
       "display_name": "Research Fulltext Broker",

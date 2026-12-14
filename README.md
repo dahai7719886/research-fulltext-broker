@@ -101,3 +101,7 @@ The plugin uses lawful open-access copies, public patent documents, public
 technical-report repositories, publisher-provided open PDFs, and
 institution-authorized access. It does not use Sci-Hub, LibGen, shared
 credentials, DRM circumvention, or authentication bypass.
+
+## License
+
+This project is licensed under the [MIT License](LICENSE).
