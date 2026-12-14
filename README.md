@@ -8,43 +8,28 @@ A Codex plugin package for lawful deep search and full-text acquisition across:
 
 It emits separate structured inventories for records with and without full text.
 
-## Install locally in Codex
+## Install in Codex
 
-Create this personal marketplace entry:
+### From GitHub
 
-`C:\Users\87514\.agents\plugins\marketplace.json`
-
-```json
-{
-  "name": "local-research-plugins",
-  "interface": {
-    "displayName": "Local Research Plugins"
-  },
-  "plugins": [
-    {
-      "name": "research-fulltext-broker",
-      "source": {
-        "source": "local",
-        "path": "./plugins/research-fulltext-broker"
-      },
-      "policy": {
-        "installation": "AVAILABLE",
-        "authentication": "ON_INSTALL"
-      },
-      "category": "Research"
-    }
-  ]
-}
-```
-
-Copy this plugin folder to:
+Use **Settings -> Plugins -> Add -> Add plugin marketplace** and enter:
 
 ```text
-C:\Users\87514\.codex\plugins\research-fulltext-broker
+dahai7719886/research-fulltext-broker
 ```
 
-Then restart Codex and install it from the **Local Research Plugins**
-marketplace.
+Git ref: `main`. Leave sparse paths empty.
+
+### From a local checkout
+
+Add the repository root as a local marketplace:
+
+```text
+C:\Users\87514\.agents\plugins\plugins\research-fulltext-broker
+```
+
+Do not select the inner `.agents\plugins` directory. Codex expects the
+repository root and reads `.agents/plugins/marketplace.json` from it.
 
 ## Example prompt
 
