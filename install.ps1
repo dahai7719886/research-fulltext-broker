@@ -4,7 +4,7 @@ $pluginName = 'research-fulltext-broker'
 $marketplaceName = 'local-research-plugins'
 $source = $PSScriptRoot
 $marketplaceRoot = Join-Path $env:USERPROFILE '.agents\plugins'
-$pluginTarget = Join-Path $marketplaceRoot "plugins\$pluginName"
+$pluginTarget = Join-Path $env:USERPROFILE ".codex\plugins\$pluginName"
 $marketplaceFile = Join-Path $marketplaceRoot 'marketplace.json'
 
 New-Item -ItemType Directory -Force -Path (Split-Path $pluginTarget -Parent) | Out-Null
@@ -38,7 +38,7 @@ $entry = [pscustomobject]@{
     name = $pluginName
     source = [pscustomobject]@{
         source = 'local'
-        path = "./plugins/$pluginName"
+        path = "./.codex/plugins/$pluginName"
     }
     policy = [pscustomobject]@{
         installation = 'AVAILABLE'
