@@ -572,6 +572,14 @@ def unpaywall_candidates(doi: str) -> list[str]:
         for key in ("url_for_pdf", "url"):
             if location.get(key):
                 urls.append(location[key])
+        for key in ("url_for_pdf", "url_for_landing_page", "url"):
+            match = re.search(
+                r"pmc\.ncbi\.nlm\.nih\.gov/articles/(PMC\d+)",
+                location.get(key) or "",
+                re.I,
+            )
+            if match:
+                urls.append("pmc:" + match.group(1).upper())
     best = payload.get("best_oa_location") or {}
     if best.get("url_for_pdf"):
         urls.insert(0, best["url_for_pdf"])
@@ -712,6 +720,38 @@ def deduplicate(records: list[Record]) -> list[Record]:
     return list(seen.values())
 
 
+def relevance_score(query: str, record: Record) -> float:
+    query_tokens = {
+        token
+        for token in re.findall(r"[a-z0-9]+", query.lower())
+        if len(token) > 2
+        and token
+        not in {
+            "and",
+            "the",
+            "for",
+            "with",
+            "from",
+            "into",
+            "health",
+            "risk",
+            "study",
+        }
+    }
+    title = normalize_title(record.title)
+    text = normalize_title(record.abstract)
+    score = 0.0
+    for token in query_tokens:
+        if token in title:
+            score += 5.0
+        elif token in text:
+            score += 1.0
+    normalized_query = " ".join(normalize_title(query).split())
+    if normalized_query and normalized_query in title:
+        score += 15.0
+    return score
+
+
 def record_to_row(record: Record) -> dict[str, str]:
     return {
         "record_id": record.record_id,
@@ -804,12 +844,16 @@ def command_run(args: argparse.Namespace) -> int:
         args.year_to,
     )
     records = deduplicate(records)
+    records = sorted(
+        records,
+        key=lambda record: (
+            -relevance_score(args.query, record),
+            -(int(record.year) if record.year.isdigit() else 0),
+            record.title,
+        ),
+    )
     if len(records) > args.max_total:
-        records = sorted(
-            records,
-            key=lambda r: (r.year or "0", r.title),
-            reverse=True,
-        )[: args.max_total]
+        records = records[: args.max_total]
 
     if not args.metadata_only:
         with concurrent.futures.ThreadPoolExecutor(max_workers=args.workers) as executor:
